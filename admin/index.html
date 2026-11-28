@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HAU · Administrar comentarios</title>
+<style>
+:root{--bg:#0B1220;--panel:#111A2E;--line:#243049;--tx:#E8EDF7;--mut:#A9B4C8;--bad:#FF8A8A;--ok:#7FD6A4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 28px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--line);color:var(--tx);padding:12px 14px;border-radius:6px;font:inherit}
+input:focus-visible,button:focus-visible{outline:2px solid #7FA8FF;outline-offset:2px}
+button{background:var(--tx);color:var(--bg);border:0;padding:12px 18px;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}
+button.del{background:transparent;color:var(--bad);border:1px solid var(--bad);padding:8px 14px;font-weight:500}
+button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:500}
+button:disabled{opacity:.5;cursor:default}
+#msg{min-height:24px;margin:14px 0;color:var(--mut)}
+#msg.err{color:var(--bad)} #msg.ok{color:var(--ok)}
+.cm{border-top:1px solid var(--line);padding:18px 0;display:flex;gap:16px;justify-content:space-between;align-items:flex-start}
+.cm:last-child{border-bottom:1px solid var(--line)}
+.cm p{margin:0}
+.name{font-weight:600}
+.date{color:var(--mut);font-size:14px;margin-bottom:6px}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<main class="wrap">
+  <h1>Administrar comentarios</h1>
+  <p class="sub">Eliminá los comentarios que no quieras que se vean en el sitio.</p>
+
+  <div id="msg" role="status"></div>
+
+  <section id="panel">
+    <div class="bar">
+      <span id="count" class="sub" style="margin:0"></span>
+      <span class="row"><button id="reload" class="ghost" type="button">Actualizar</button></span>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const msg = $('msg'), list = $('list');
+
+  const say = (t, cls) => { msg.textContent = t || ''; msg.className = cls || ''; };
+  const fmt = (iso) => new Date(iso).toLocaleString('es-AR', { dateStyle: 'long', timeStyle: 'short' });
+
+  async function load() {
+    say('Cargando…');
+    try {
+      const r = await fetch('/api/comments', { cache: 'no-store' });
+      if (!r.ok) throw new Error();
+      const { comments = [] } = await r.json();
+      render(comments);
+      say('');
+    } catch { say('No se pudieron cargar los comentarios. Probá de nuevo.', 'err'); }
+  }
+
+  function render(items) {
+    list.replaceChildren();
+    $('count').textContent = items.length === 1 ? '1 comentario' : items.length + ' comentarios';
+    if (!items.length) {
+      const p = document.createElement('p');
+      p.className = 'sub';
+      p.textContent = 'No hay comentarios para moderar.';
+      list.append(p);
+      return;
+    }
+    for (const c of items) {
+      const row = document.createElement('article'); row.className = 'cm';
+      const body = document.createElement('div');
+      const n = document.createElement('p'); n.className = 'name'; n.textContent = c.name;
+      const d = document.createElement('p'); d.className = 'date'; d.textContent = fmt(c.createdAt);
+      const t = document.createElement('p'); t.className = 'txt'; t.textContent = c.message;
+      body.append(n, d, t);
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'del'; b.textContent = 'Eliminar';
+      b.setAttribute('aria-label', 'Eliminar comentario de ' + c.name);
+      b.addEventListener('click', () => remove(c, row, b));
+      row.append(body, b);
+      list.append(row);
+    }
+  }
+
+  async function remove(c, row, btn) {
+    if (!confirm('¿Eliminar el comentario de ' + c.name + '? No se puede deshacer.')) return;
+    btn.disabled = true;
+    try {
+      const r = await fetch('/api/comments?id=' + encodeURIComponent(c.id), {
+        method: 'DELETE',
+      });
+      if (!r.ok) throw new Error();
+      row.remove();
+      say('Comentario eliminado.', 'ok');
+      const left = list.querySelectorAll('.cm').length;
+      $('count').textContent = left === 1 ? '1 comentario' : left + ' comentarios';
+    } catch { btn.disabled = false; say('No se pudo eliminar. Probá de nuevo.', 'err'); }
+  }
+
+  $('reload').addEventListener('click', load);
+  load();
+})();
+</script>
+</body></html>

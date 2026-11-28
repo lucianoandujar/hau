@@ -1,0 +1,20 @@
+HAU - sitio completo (listo para publicar en Netlify desde GitHub)
+
+Estructura
+- index.html ............................ el sitio
+- admin/index.html ...................... panel para eliminar comentarios (sin clave)
+- netlify/functions/comments.mjs ........ guarda, lista y elimina comentarios
+- package.json y netlify.toml ........... configuracion que Netlify necesita
+
+Publicar
+1. En github.com crea un repositorio nuevo (por ejemplo "hau").
+2. Toca "uploading an existing file" y arrastra TODO lo que hay dentro de esta carpeta
+   (index.html, admin, netlify, package.json, netlify.toml). Toca "Commit changes".
+3. En netlify.com: Add new site > Import an existing project > GitHub > elegi el repositorio > Deploy.
+4. Cuando termine, probá:
+   - tu-sitio.netlify.app/api/comments  -> debe mostrar {"comments":[]}
+   - tu-sitio.netlify.app/admin/        -> el panel
+
+Panel sin clave: cualquiera que conozca la direccion /admin/ puede borrar comentarios.
+Conviene renombrar la carpeta "admin" a algo que no se adivine (ej. panel-familia-7k2x)
+y no enlazarla desde el sitio.
