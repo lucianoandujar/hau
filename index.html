@@ -419,15 +419,52 @@ button.btn{border:0;cursor:pointer}
 button.btn[disabled]{opacity:.55;cursor:progress}
 .status{margin:0;font-size:14px;color:#A9B4C8}.status.err{color:#FF8466}
 .clist{margin-top:48px;max-width:760px}
-.cm{padding:24px 0;border-top:1px solid #243049}
-.cm-head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:8px}
-.cm-name{margin:0;font:600 18px/1.3 Inter,Arial,sans-serif}
-.cm-date{font:400 13px/1.4 'IBM Plex Mono','Courier New',monospace;color:#A9B4C8}
-.cm-msg{margin:0;font-size:18px;color:#D3D0C8;white-space:pre-line;overflow-wrap:anywhere}
-.cm.is-new{animation:cmin .5s ease-out}
-@keyframes cmin{from{background:#1a2748}to{background:transparent}}
 .empty{margin:0;padding-top:20px;border-top:1px solid #243049;font-size:14px;color:#A9B4C8}
-@media(prefers-reduced-motion:reduce){.cm.is-new{animation:none}}
+/* Carrusel de comentarios tipo WhatsApp */
+.wa{position:relative;border:1px solid #243049;background-color:#0B141A;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.5px),radial-gradient(rgba(255,132,102,.05) 1px,transparent 1.5px);
+  background-size:22px 22px,22px 22px;background-position:0 0,11px 11px}
+.wa-top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#202C33;border-bottom:1px solid #2a3942}
+.wa-av{width:38px;height:38px;border-radius:50%;background:#FF6B4A;color:#0A1020;display:grid;place-items:center;font:800 15px Inter,Arial,sans-serif;flex:none}
+.wa-tt{min-width:0}
+.wa-tt b{display:block;font:600 16px/1.2 Inter,Arial,sans-serif;color:#E9EDEF}
+.wa-tt span{font:400 13px/1.3 Inter,Arial,sans-serif;color:#8696A0}
+.wa-view{overflow:hidden;position:relative}
+.wa-track{display:flex;transition:transform .6s cubic-bezier(.22,.8,.24,1)}
+.wa-slide{flex:0 0 100%;box-sizing:border-box;min-height:260px;padding:36px 72px 40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.wa-typing{display:none;gap:5px;align-items:center;background:#202C33;border-radius:0 12px 12px 12px;padding:14px 16px;position:relative;margin-left:8px}
+.wa-typing i{width:8px;height:8px;border-radius:50%;background:#8696A0;animation:waDot 1s infinite ease-in-out}
+.wa-typing i:nth-child(2){animation-delay:.15s}.wa-typing i:nth-child(3){animation-delay:.3s}
+@keyframes waDot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.wa-b{position:relative;max-width:min(520px,100%);background:#202C33;color:#E9EDEF;border-radius:0 12px 12px 12px;padding:8px 12px 8px 12px;margin-left:8px;box-shadow:0 1px 1px rgba(0,0,0,.3);transform-origin:top left}
+.wa-b::before,.wa-typing::before{content:"";position:absolute;top:0;left:-8px;width:0;height:0;border-top:0 solid transparent;border-right:8px solid #202C33;border-bottom:12px solid transparent}
+.wa-n{margin:0 0 2px;font:600 14px/1.3 Inter,Arial,sans-serif}
+.wa-m{margin:0;font:400 17px/1.45 Inter,Arial,sans-serif;white-space:pre-line;overflow-wrap:anywhere}
+.wa-meta{float:right;margin:8px 0 -4px 14px;display:inline-flex;align-items:center;gap:4px;font:400 11.5px/1 Inter,Arial,sans-serif;color:#8696A0;white-space:nowrap}
+.wa-meta svg{width:16px;height:11px;color:#53BDEB}
+.wa-slide.is-typing .wa-typing{display:inline-flex}
+.wa-slide.is-typing .wa-b{display:none}
+.wa-slide.is-in .wa-b{animation:waPop .42s cubic-bezier(.2,1.3,.4,1)}
+@keyframes waPop{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
+.wa-slide.is-new .wa-b{background:#005C4B}.wa-slide.is-new .wa-b::before{border-right-color:#005C4B}
+.wa-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid #2a3942;background:rgba(32,44,51,.92);color:#E9EDEF;display:grid;place-items:center;cursor:pointer;padding:0}
+.wa-arrow:hover{background:#FF6B4A;color:#0A1020;border-color:#FF6B4A}
+.wa-arrow:focus-visible{outline:2px solid #FF8466;outline-offset:2px}
+.wa-arrow svg{width:20px;height:20px}
+.wa-prev{left:14px}.wa-next{right:14px}
+.wa-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;background:#202C33;border-top:1px solid #2a3942}
+.wa-dots{display:flex;flex-wrap:wrap;gap:6px}
+.wa-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#3B4A54;cursor:pointer;transition:width .3s,background .3s}
+.wa-dots button[aria-current="true"]{width:22px;border-radius:4px;background:#FF6B4A}
+.wa-dots button:focus-visible{outline:2px solid #FF8466;outline-offset:2px}
+.wa-count{font:400 12px/1 'IBM Plex Mono','Courier New',monospace;color:#8696A0;white-space:nowrap}
+.wa-bar{height:2px;background:#2a3942;position:relative;overflow:hidden}
+.wa-bar i{position:absolute;inset:0;background:#FF6B4A;transform-origin:left;transform:scaleX(0)}
+.wa-bar i.run{animation:waBar linear forwards}
+.wa.is-paused .wa-bar i.run{animation-play-state:paused}
+@keyframes waBar{to{transform:scaleX(1)}}
+@media(max-width:600px){.wa-slide{padding:28px 20px 64px;min-height:240px}.wa-arrow{top:auto;bottom:10px;transform:none;width:40px;height:40px}.wa-prev{left:auto;right:62px}.wa-next{right:14px}}
+@media(prefers-reduced-motion:reduce){.wa-track{transition:none}.wa-slide.is-in .wa-b{animation:none}.wa-typing i{animation:none}}
 </style>
 </head>
 <body>
@@ -611,27 +648,54 @@ button.btn[disabled]{opacity:.55;cursor:progress}
     status.classList.toggle('err', !!isErr);
   }
 
-  function card(c, fresh) {
-    const a = document.createElement('article');
-    a.className = 'cm' + (fresh ? ' is-new' : '');
-    const head = document.createElement('div');
-    head.className = 'cm-head';
+  const fmtHour = (iso) =>
+    new Date(iso).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false });
+  const fmtShort = (iso) =>
+    new Date(iso).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' }).replace('.', '');
+  const COLORS = ['#FF8466', '#53BDEB', '#25D366', '#FFD279', '#C792EA', '#7FDBCA', '#F78FB3'];
+  const colorFor = (name) => {
+    let h = 0;
+    for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    return COLORS[h % COLORS.length];
+  };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DELAY = 6000;
+  const svg = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+  let stopCarousel = null;
+
+  function bubble(c, fresh, i, total) {
+    const s = document.createElement('div');
+    s.className = 'wa-slide' + (fresh ? ' is-new' : '');
+    s.setAttribute('role', 'group');
+    s.setAttribute('aria-roledescription', 'comentario');
+    s.setAttribute('aria-label', (i + 1) + ' de ' + total);
+    const t = document.createElement('div');
+    t.className = 'wa-typing';
+    t.setAttribute('aria-hidden', 'true');
+    t.innerHTML = '<i></i><i></i><i></i>';
+    const b = document.createElement('article');
+    b.className = 'wa-b';
     const n = document.createElement('p');
-    n.className = 'cm-name';
+    n.className = 'wa-n';
+    n.style.color = colorFor(c.name);
     n.textContent = c.name;
-    const d = document.createElement('time');
-    d.className = 'cm-date';
-    d.dateTime = c.createdAt;
-    d.textContent = fmt(c.createdAt);
     const m = document.createElement('p');
-    m.className = 'cm-msg';
+    m.className = 'wa-m';
     m.textContent = c.message;
-    head.append(n, d);
-    a.append(head, m);
-    return a;
+    const meta = document.createElement('time');
+    meta.className = 'wa-meta';
+    meta.dateTime = c.createdAt;
+    meta.title = fmt(c.createdAt);
+    meta.innerHTML = '<span></span><svg viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6l3 3 6-7"/><path d="M6 8.5l1 .5 6-7"/></svg>';
+    meta.firstChild.textContent = fmtShort(c.createdAt) + ' · ' + fmtHour(c.createdAt);
+    m.append(meta);
+    b.append(n, m);
+    s.append(t, b);
+    return s;
   }
 
   function render(items, freshId) {
+    if (stopCarousel) { stopCarousel(); stopCarousel = null; }
     list.replaceChildren();
     if (!items.length) {
       const p = document.createElement('p');
@@ -640,7 +704,109 @@ button.btn[disabled]{opacity:.55;cursor:progress}
       list.append(p);
       return;
     }
-    items.forEach((c) => list.append(card(c, c.id === freshId)));
+    const total = items.length;
+    const wa = document.createElement('div');
+    wa.className = 'wa';
+    wa.setAttribute('role', 'region');
+    wa.setAttribute('aria-roledescription', 'carrusel');
+    wa.setAttribute('aria-label', 'Comentarios del público');
+    wa.innerHTML =
+      '<div class="wa-top"><div class="wa-av" aria-hidden="true">H</div><div class="wa-tt"><b>Público de HAU</b><span></span></div></div>' +
+      '<div class="wa-view"><div class="wa-track" aria-live="off"></div>' +
+      '<button class="wa-arrow wa-prev" type="button" aria-label="Comentario anterior">' + svg('M15 5l-7 7 7 7') + '</button>' +
+      '<button class="wa-arrow wa-next" type="button" aria-label="Comentario siguiente">' + svg('M9 5l7 7-7 7') + '</button></div>' +
+      '<div class="wa-bar"><i></i></div>' +
+      '<div class="wa-foot"><div class="wa-dots" role="group" aria-label="Elegir comentario"></div><span class="wa-count"></span></div>';
+    wa.querySelector('.wa-tt span').textContent = total === 1 ? '1 comentario' : total + ' comentarios';
+    const track = wa.querySelector('.wa-track');
+    const dotsBox = wa.querySelector('.wa-dots');
+    const counter = wa.querySelector('.wa-count');
+    const bar = wa.querySelector('.wa-bar i');
+    const slides = items.map((c, i) => bubble(c, c.id === freshId, i, total));
+    track.append(...slides);
+    const dots = slides.map((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', 'Ir al comentario ' + (i + 1));
+      d.addEventListener('click', () => go(i, true));
+      dotsBox.append(d);
+      return d;
+    });
+    if (total > 14) dotsBox.style.display = 'none';
+    if (total < 2) wa.querySelectorAll('.wa-arrow,.wa-bar').forEach((el) => (el.style.display = 'none'));
+    list.append(wa);
+
+    let cur = -1, timer = null, typeTimer = null, paused = false;
+
+    function restartBar() {
+      bar.classList.remove('run');
+      void bar.offsetWidth;
+      if (total > 1 && !reduce) {
+        bar.style.animationDuration = DELAY + 'ms';
+        bar.classList.add('run');
+      }
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (total < 2 || paused || reduce) return;
+      timer = setTimeout(() => go(cur + 1), DELAY);
+    }
+    function go(i, user) {
+      i = (i + total) % total;
+      const s = slides[i];
+      if (cur >= 0) slides[cur].classList.remove('is-in', 'is-typing');
+      cur = i;
+      track.style.transform = 'translateX(' + -100 * i + '%)';
+      dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      slides.forEach((sl, k) => sl.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
+      counter.textContent = (i + 1) + ' / ' + total;
+      clearTimeout(typeTimer);
+      if (reduce) { s.classList.add('is-in'); }
+      else {
+        s.classList.add('is-typing');
+        typeTimer = setTimeout(() => { s.classList.remove('is-typing'); s.classList.add('is-in'); }, 900);
+      }
+      restartBar();
+      schedule();
+    }
+    function pause() { paused = true; wa.classList.add('is-paused'); clearTimeout(timer); }
+    function resume() {
+      if (!paused) return;
+      paused = false; wa.classList.remove('is-paused');
+      restartBar(); schedule();
+    }
+
+    wa.querySelector('.wa-prev').addEventListener('click', () => go(cur - 1, true));
+    wa.querySelector('.wa-next').addEventListener('click', () => go(cur + 1, true));
+    wa.addEventListener('mouseenter', pause);
+    wa.addEventListener('mouseleave', resume);
+    wa.addEventListener('focusin', pause);
+    wa.addEventListener('focusout', (e) => { if (!wa.contains(e.relatedTarget)) resume(); });
+    wa.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, true); }
+    });
+    let x0 = null;
+    track.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; pause(); }, { passive: true });
+    track.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1), true);
+      resume();
+    });
+
+    // Arranca cuando el carrusel entra en pantalla, para que se vea el "escribiendo…"
+    const start = Math.max(0, items.findIndex((c) => c.id === freshId));
+    let started = false;
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((en) => {
+      if (en.some((x) => x.isIntersecting) && !started) { started = true; go(start); io.disconnect(); }
+    }, { threshold: 0.35 }) : null;
+    if (io && !freshId) io.observe(wa); else { started = true; go(start); }
+    const onVis = () => (document.hidden ? pause() : resume());
+    document.addEventListener('visibilitychange', onVis);
+
+    stopCarousel = () => { clearTimeout(timer); clearTimeout(typeTimer); if (io) io.disconnect(); document.removeEventListener('visibilitychange', onVis); };
   }
 
   async function load(freshId) {
