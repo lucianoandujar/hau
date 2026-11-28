@@ -418,7 +418,7 @@ section[id]{scroll-margin-top:56px}
 button.btn{border:0;cursor:pointer}
 button.btn[disabled]{opacity:.55;cursor:progress}
 .status{margin:0;font-size:14px;color:#A9B4C8}.status.err{color:#FF8466}
-.clist{margin-top:48px;max-width:760px}
+.clist{margin-top:28px;max-width:760px}
 .empty{margin:0;padding-top:20px;border-top:1px solid #243049;font-size:14px;color:#A9B4C8}
 /* Carrusel de comentarios tipo WhatsApp */
 .wa{position:relative;border:1px solid #243049;background-color:#0B141A;
@@ -527,7 +527,10 @@ button.btn[disabled]{opacity:.55;cursor:progress}
 <div class="wrap" style="padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start">
 <div style="flex:0 1 200px"><p class="lbl">Comentarios</p></div>
 <div style="flex:1 1 560px;min-width:0">
-<h2 class="h2" style="font-size:clamp(32px,4.5vw,52px)">¿Ya viste la obra?</h2>
+<h2 class="h2" style="font-size:clamp(32px,4.5vw,52px)">Nuestro público dice:</h2>
+<div id="clist" class="clist" aria-live="polite"><p class="mono empty">Cargando comentarios…</p></div>
+
+<h2 class="h2" style="font-size:clamp(32px,4.5vw,52px);margin-top:72px">¿Ya viste la obra?</h2>
 <p style="font-size:19px;color:#D3D0C8;margin:20px 0 28px;max-width:60ch">Dejanos tu comentario.</p>
 
 <form id="cform" class="cform" novalidate>
@@ -536,8 +539,6 @@ button.btn[disabled]{opacity:.55;cursor:progress}
 <div class="hp" aria-hidden="true"><label>No completar<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="actions"><button class="btn" type="submit" id="c-send">Publicar comentario</button><p id="c-status" class="mono status" role="status" aria-live="polite"></p></div>
 </form>
-
-<div id="clist" class="clist" aria-live="polite"><p class="mono empty">Cargando comentarios…</p></div>
 </div>
 </div>
 </section>
@@ -711,16 +712,13 @@ button.btn[disabled]{opacity:.55;cursor:progress}
     wa.setAttribute('aria-roledescription', 'carrusel');
     wa.setAttribute('aria-label', 'Comentarios del público');
     wa.innerHTML =
-      '<div class="wa-top"><div class="wa-av" aria-hidden="true">H</div><div class="wa-tt"><b>Público de HAU</b><span></span></div></div>' +
-      '<div class="wa-view"><div class="wa-track" aria-live="off"></div>' +
+            '<div class="wa-view"><div class="wa-track" aria-live="off"></div>' +
       '<button class="wa-arrow wa-prev" type="button" aria-label="Comentario anterior">' + svg('M15 5l-7 7 7 7') + '</button>' +
       '<button class="wa-arrow wa-next" type="button" aria-label="Comentario siguiente">' + svg('M9 5l7 7-7 7') + '</button></div>' +
       '<div class="wa-bar"><i></i></div>' +
-      '<div class="wa-foot"><div class="wa-dots" role="group" aria-label="Elegir comentario"></div><span class="wa-count"></span></div>';
-    wa.querySelector('.wa-tt span').textContent = total === 1 ? '1 comentario' : total + ' comentarios';
+      '<div class="wa-foot"><div class="wa-dots" role="group" aria-label="Elegir comentario"></div></div>';
     const track = wa.querySelector('.wa-track');
     const dotsBox = wa.querySelector('.wa-dots');
-    const counter = wa.querySelector('.wa-count');
     const bar = wa.querySelector('.wa-bar i');
     const slides = items.map((c, i) => bubble(c, c.id === freshId, i, total));
     track.append(...slides);
@@ -759,7 +757,6 @@ button.btn[disabled]{opacity:.55;cursor:progress}
       track.style.transform = 'translateX(' + -100 * i + '%)';
       dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
       slides.forEach((sl, k) => sl.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
-      counter.textContent = (i + 1) + ' / ' + total;
       clearTimeout(typeTimer);
       if (reduce) { s.classList.add('is-in'); }
       else {
